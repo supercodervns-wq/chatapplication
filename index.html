@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photo Studio — Creative Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span>PHOTO<span class="brand-light">STUDIO</span></span></a>
+    <div class="top-actions">
+      <span class="status"><i></i> All changes stay on your device</span>
+      <button class="btn btn-ghost" id="resetBtn">Reset</button>
+      <button class="btn btn-primary" id="topSaveBtn">↓ Export</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="workspace">
+      <div class="workspace-head">
+        <div>
+          <p class="eyebrow">YOUR CREATIVE SPACE</p>
+          <h1>Make something <span>beautiful.</span></h1>
+        </div>
+        <label class="btn btn-primary upload-btn">＋ Select photo<input id="photoInput" type="file" accept="image/*" multiple hidden></label>
+      </div>
+
+      <div class="editor-layout">
+        <section class="stage-card">
+          <div class="stage-toolbar">
+            <div class="stage-label"><span class="live-dot"></span> EDITING CANVAS</div>
+            <div class="stage-tools">
+              <button class="icon-btn" id="zoomOut" title="Zoom out">−</button>
+              <span id="zoomValue">100%</span>
+              <button class="icon-btn" id="zoomIn" title="Zoom in">＋</button>
+              <button class="icon-btn" id="fitBtn" title="Fit image">⤢</button>
+            </div>
+          </div>
+          <div class="canvas-wrap" id="canvasWrap">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-icon">▧</div>
+              <h2>Your canvas is waiting</h2>
+              <p>Choose a photo to start editing, or add several photos for a slideshow.</p>
+              <label class="btn btn-primary">Choose photos<input type="file" accept="image/*" multiple id="emptyInput" hidden></label>
+            </div>
+            <canvas id="editorCanvas" width="1200" height="800" aria-label="Photo editing canvas"></canvas>
+          </div>
+          <div class="filmstrip" id="filmstrip">
+            <div class="filmstrip-title">YOUR PHOTOS <span id="photoCount">0 photos</span></div>
+            <div class="thumbs" id="thumbs"><span class="thumb-hint">Your selected photos will appear here.</span></div>
+          </div>
+        </section>
+
+        <aside class="tools-card">
+          <div class="tools-heading"><div><p class="eyebrow">CREATIVE TOOLS</p><h2>Editor</h2></div><span class="sparkle">✦</span></div>
+          <nav class="tool-tabs">
+            <button class="tool-tab active" data-panel="adjust">Adjust</button>
+            <button class="tool-tab" data-panel="add">Add</button>
+            <button class="tool-tab" data-panel="create">Create</button>
+          </nav>
+
+          <div class="tool-panel active" id="panel-adjust">
+            <div class="tool-section">
+              <h3>Filters <span class="muted">Choose a look</span></h3>
+              <div class="filter-grid">
+                <button class="filter-option selected" data-filter="none"><span class="filter-swatch original">Aa</span>Original</button>
+                <button class="filter-option" data-filter="warm"><span class="filter-swatch warm">Aa</span>Warm</button>
+                <button class="filter-option" data-filter="mono"><span class="filter-swatch mono">Aa</span>B&W</button>
+                <button class="filter-option" data-filter="vintage"><span class="filter-swatch vintage">Aa</span>Vintage</button>
+                <button class="filter-option" data-filter="cool"><span class="filter-swatch cool">Aa</span>Cool</button>
+                <button class="filter-option" data-filter="vivid"><span class="filter-swatch vivid">Aa</span>Vivid</button>
+              </div>
+            </div>
+            <div class="tool-section sliders">
+              <h3>Fine tune <span class="muted">Adjust image</span></h3>
+              <label class="range-row"><span>Brightness</span><output id="brightnessOut">100%</output><input type="range" id="brightness" min="50" max="160" value="100"></label>
+              <label class="range-row"><span>Contrast</span><output id="contrastOut">100%</output><input type="range" id="contrast" min="50" max="160" value="100"></label>
+              <label class="range-row"><span>Saturation</span><output id="saturationOut">100%</output><input type="range" id="saturation" min="0" max="200" value="100"></label>
+              <label class="range-row"><span>Blur</span><output id="blurOut">0px</output><input type="range" id="blur" min="0" max="8" value="0"></label>
+              <button class="text-button" id="resetAdjust">↺ Reset adjustments</button>
+            </div>
+          </div>
+
+          <div class="tool-panel" id="panel-add">
+            <div class="tool-section">
+              <h3>Add to photo</h3>
+              <label class="field-label">Text on image</label>
+              <input class="text-input" id="overlayText" placeholder="Write something memorable…">
+              <div class="two-fields">
+                <label>Text colour<input type="color" id="textColor" value="#ffffff"></label>
+                <label>Text size<select id="textSize"><option value="36">Small</option><option value="56" selected>Medium</option><option value="78">Large</option></select></label>
+              </div>
+              <button class="btn btn-dark full" id="addTextBtn">＋ Add text</button>
+            </div>
+            <div class="tool-section">
+              <h3>Emoji & stickers</h3>
+              <div class="emoji-grid" id="emojiGrid">
+                <button>❤️</button><button>✨</button><button>🔥</button><button>🌸</button><button>😍</button><button>⭐</button><button>🌈</button><button>🦋</button><button>☀️</button><button>🎉</button><button>💫</button><button>🌻</button>
+              </div>
+              <p class="helper">Tap an emoji to place it on your photo.</p>
+            </div>
+            <div class="tool-section">
+              <h3>Draw</h3>
+              <div class="draw-controls"><label>Brush colour<input type="color" id="brushColor" value="#ff4f87"></label><label>Size<input type="range" id="brushSize" min="2" max="30" value="8"></label></div>
+              <button class="btn btn-outline full" id="drawToggle">✎ Enable drawing</button>
+              <button class="text-button" id="clearDrawing">Clear drawing</button>
+            </div>
+          </div>
+
+          <div class="tool-panel" id="panel-create">
+            <div class="tool-section">
+              <h3>Music for video</h3>
+              <label class="upload-drop">♫ <strong>Add your music</strong><small>MP3, WAV or other audio file</small><input type="file" id="musicInput" accept="audio/*" hidden></label>
+              <p class="music-name" id="musicName">No music selected</p>
+              <label class="range-row"><span>Music volume</span><output id="volumeOut">70%</output><input type="range" id="musicVolume" min="0" max="100" value="70"></label>
+            </div>
+            <div class="tool-section">
+              <h3>Slideshow video</h3>
+              <label class="range-row"><span>Seconds per photo</span><output id="durationOut">2.5s</output><input type="range" id="duration" min="1" max="6" step=".5" value="2.5"></label>
+              <button class="btn btn-primary full" id="makeVideoBtn">▶ Create video</button>
+              <p class="helper">Creates a video from your selected photos in the browser. Keep this tab open while it exports.</p>
+              <p id="videoStatus" class="music-name"></p>
+            </div>
+            <div class="tool-section">
+              <h3>AI style presets</h3>
+              <p class="helper">Quick creative looks (these are local effects, not cloud AI generation).</p>
+              <div class="preset-row"><button class="preset" data-filter="vivid">Pop colour</button><button class="preset" data-filter="vintage">Film look</button><button class="preset" data-filter="cool">Dreamy cool</button></div>
+            </div>
+          </div>
+          <div class="tools-footer">
+            <button class="btn btn-outline full" id="saveBtn">↓ Save edited photo</button>
+            <button class="btn btn-primary full" id="postBtn">↗ Post / Share</button>
+          </div>
+        </aside>
+      </div>
+      <footer>PHOTO STUDIO <span>·</span> Create freely. Your photos remain on your device.</footer>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <audio id="musicAudio" loop></audio>
+  <script src="app.js"></script>
+</body>
+</html>
